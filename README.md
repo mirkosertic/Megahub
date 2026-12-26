@@ -51,7 +51,7 @@ Megahub is an ESP32-based experimentation platform for robotics enthusiasts and 
 ### Prerequisites
 
 - [PlatformIO](https://platformio.org/) installed as a CLI tool or as a VSCode extension
-- An ESP32 development board
+- An ESP32-WROVER-compatible development board with at least 8 MB of flash
 - USB cable for flashing
 - Chrome, Edge, or Opera desktop browser (required for the Web Bluetooth API)
 
@@ -68,6 +68,8 @@ Megahub is an ESP32-based experimentation platform for robotics enthusiasts and 
    pio run
    ```
    Or click **Build** in the PlatformIO toolbar inside VSCode.
+
+   The build uses the `esp-wrover-kit-8mb` PlatformIO board profile. The physical module must have at least 8 MB of flash; PSRAM is separate and does not count toward flash capacity.
 
 ### Flashing the Board
 
