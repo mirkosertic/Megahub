@@ -573,11 +573,10 @@ this physical axis for this logical axis."
 
 Row 1 is logical X (forward). Row 2 is logical Y (left). Row 3 is logical Z (up).
 
-4. Define `BOARD_VARIANT_MY_CUSTOM_BOARD` in `platformio.ini`:
+4. Define `BOARD_VARIANT_MY_CUSTOM_BOARD` for the firmware component in `main/CMakeLists.txt`:
 
-```ini
-build_flags =
-    -DBOARD_VARIANT_MY_CUSTOM_BOARD
+```cmake
+target_compile_definitions(${COMPONENT_LIB} PRIVATE BOARD_VARIANT_MY_CUSTOM_BOARD)
 ```
 
 ### Verifying the mapping

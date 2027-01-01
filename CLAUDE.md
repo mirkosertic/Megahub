@@ -4,7 +4,7 @@
 
 Megahub is an ESP32-based robotics experimentation platform combining LEGO WeDo/Powered Up! device support with Lua scripting and Blockly visual programming.
 
-- **Firmware**: C++ on ESP32, built with PlatformIO
+- **Firmware**: C++ on ESP32, built with ESP-IDF 6.1 and Arduino-ESP32 4
 - **Frontend**: Web-based IDE (Vite, Blockly, vanilla JS) embedded in firmware flash
 - **Libraries**: Custom ESP32 libs for BLE, UART, IMU, Lua, HTTP in `/lib/`
 
@@ -23,7 +23,7 @@ Domain-specific context is in `.claude/skills/` and loads automatically:
 |-------|-------------|
 | `frontend` | Work in `/frontend/` — theme, UI, components, BLE client, build modes |
 | `blockly` | Blockly blocks — block definitions, Lua generators, toolbox, BLOCKS.md |
-| `firmware-core` | General firmware — PlatformIO, build scripts, library structure |
+| `firmware-core` | General firmware — ESP-IDF/CMake, build scripts, library structure |
 | `ble` | Bluetooth — BLE GATT server, Classic BT HID, connection handling |
 | `lego-protocol` | LEGO devices — UART, device init, motor noise/corruption |
 | `memory-freertos` | Memory, heap, stack, FreeRTOS tasks, synchronization |
@@ -44,7 +44,8 @@ Domain-specific context is in `.claude/skills/` and loads automatically:
 
 | File | Purpose |
 |------|---------|
-| [platformio.ini](platformio.ini) | Build configuration |
+| [CMakeLists.txt](CMakeLists.txt) | ESP-IDF project configuration |
+| [main/CMakeLists.txt](main/CMakeLists.txt) | Firmware sources and component dependencies |
 | [src/main.cpp](src/main.cpp) | Application entry point |
 | [lib/btremote/src/btremote.cpp](lib/btremote/src/btremote.cpp) | BLE server + Classic BT host |
 | [lib/megahub/src/libluahub.cpp](lib/megahub/src/libluahub.cpp) | Lua bindings |

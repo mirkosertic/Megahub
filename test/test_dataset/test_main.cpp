@@ -1,8 +1,6 @@
 // ---------------------------------------------------------------------------
 // Unit tests for Dataset byte parsing — DS-01 through DS-16
-// Uses Unity test framework (PlatformIO native environment)
-//
-// Run with: pio test -e native --filter test_dataset
+// Uses the Unity host test target registered with CMake/CTest.
 // ---------------------------------------------------------------------------
 
 #include <cmath>

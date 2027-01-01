@@ -1,8 +1,6 @@
 // ---------------------------------------------------------------------------
 // Unit tests for algorithm helper functions — test_alg
-// Uses Unity test framework (PlatformIO native environment)
-//
-// Run with: pio test -e native --filter test_alg
+// Uses the Unity host test target registered with CMake/CTest.
 // ---------------------------------------------------------------------------
 
 #include <algorithm>

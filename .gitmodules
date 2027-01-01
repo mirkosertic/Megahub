@@ -1,0 +1,9 @@
+[submodule "components/vendor/FastLED"]
+	path = components/vendor/FastLED
+	url = https://github.com/FastLED/FastLED.git
+[submodule "components/vendor/SC16IS752"]
+	path = components/vendor/SC16IS752
+	url = https://github.com/TD-er/SC16IS752.git
+[submodule "components/vendor/mpu6050"]
+	path = components/vendor/mpu6050
+	url = https://github.com/ElectronicCats/mpu6050.git

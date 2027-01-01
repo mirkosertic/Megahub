@@ -7,16 +7,13 @@ description: Core firmware context for the Megahub ESP32 project. Use when worki
 
 ## Build System
 
-**PlatformIO configuration** — see `platformio.ini`:
-- Environment: `esp-wrover-kit`
-- Framework: Arduino + ESP-IDF hybrid
-- Partition table: `custom_4mb_noota.csv` (no OTA, maximizes app partition)
-- Pre-build scripts (in order):
-  1. `gitversion.py` — injects git hash into firmware
-  2. `buildfrontend.py` — runs `npm run build` for the selected frontend mode
-  3. `embedfiles.py` — gzips and embeds frontend files into firmware as C arrays
+**ESP-IDF CMake configuration** — see `CMakeLists.txt`, `main/CMakeLists.txt` and `sdkconfig.defaults`:
+- Target: classic ESP32 with Arduino-ESP32 4.0.0 as an ESP-IDF component
+- Board configuration: ESP-WROVER-KIT-compatible, 8 MB flash and PSRAM
+- Partition table: `custom_8mb_ota.csv`
+- CMake configures both frontend modes and generates the embedded web assets and Git revision header
 
-**Serial monitor**: 115200 baud. Log level controlled by `CORE_DEBUG_LEVEL` (currently 2).
+**Build and flash**: `idf.py build`, `idf.py -p PORT flash monitor`. Serial monitor: 115200 baud.
 
 **Logging macros** — always use these, never `Serial.print()`:
 ```cpp
@@ -71,9 +68,9 @@ All device operations go through `lib/commands/`. This provides:
 ## Debugging
 
 ```bash
-pio device monitor --baud 115200   # Serial monitor
-pio test                           # Run unit tests
-pio run                            # Build only (no upload)
+idf.py -p PORT monitor  # Serial monitor
+ctest --test-dir build/host-tests --output-on-failure  # Host unit tests
+idf.py build  # Firmware build
 ```
 
 **Crash analysis**: Enable ESP32 exception decoder in PlatformIO. Stack traces decode to source lines.

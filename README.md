@@ -1,10 +1,10 @@
 # Megahub
 
-![PlatformIO CI](https://github.com/mirkosertic/Megahub/actions/workflows/build.yml/badge.svg?branch=main)
+![Firmware CI](https://github.com/mirkosertic/Megahub/actions/workflows/build.yml/badge.svg?branch=main)
 
 ## Introduction
 
-Megahub is an ESP32-based experimentation platform for robotics enthusiasts and makers. It combines native support for LEGO WeDo/Powered Up devices with a web-based IDE featuring Lua scripting and Blockly visual programming. The project is fully open source and ships with hardware schematics, PCB production files, and firmware as a PlatformIO project.
+Megahub is an ESP32-based experimentation platform for robotics enthusiasts and makers. It combines native support for LEGO WeDo/Powered Up devices with a web-based IDE featuring Lua scripting and Blockly visual programming. The project is fully open source and ships with hardware schematics, PCB production files, and firmware built with ESP-IDF and the Arduino-ESP32 component.
 
 **Build and use it at your own risk.**
 
@@ -50,9 +50,12 @@ Megahub is an ESP32-based experimentation platform for robotics enthusiasts and 
 
 ### Prerequisites
 
-- [PlatformIO](https://platformio.org/) installed as a CLI tool or as a VSCode extension
+- [ESP-IDF v6.1.1](https://docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32/get-started/index.html) with its toolchain and Python environment
+- [Node.js 24](https://nodejs.org/) and npm
+- CMake and a native C/C++ compiler for host unit tests
 - An ESP32-WROVER-compatible development board with at least 8 MB of flash
 - USB cable for flashing
+- [ESP-IDF extension for VS Code](https://marketplace.visualstudio.com/items?itemName=espressif.esp-idf-extension) (optional, for IDE-based build/flash/monitor)
 - Chrome, Edge, or Opera desktop browser (required for the Web Bluetooth API)
 
 ### Building the Firmware
@@ -63,23 +66,41 @@ Megahub is an ESP32-based experimentation platform for robotics enthusiasts and 
    cd Megahub
    ```
 
-2. Build the project:
+2. Initialize the pinned hardware-library submodules and install frontend dependencies:
    ```bash
-   pio run
+   git submodule update --init --recursive
+   cd frontend
+   npm ci
+   cd ..
    ```
-   Or click **Build** in the PlatformIO toolbar inside VSCode.
 
-   The build uses the `esp-wrover-kit-8mb` PlatformIO board profile. The physical module must have at least 8 MB of flash; PSRAM is separate and does not count toward flash capacity.
+3. Build the firmware:
+   ```bash
+   idf.py set-target esp32
+   idf.py build
+   ```
+   CMake builds the Bluetooth and WiFi frontend variants and embeds the web assets in firmware. Alternatively, open the project in VS Code after setting up the ESP-IDF extension and use its **Build** action.
+
+   The build targets the ESP32-WROVER with 8 MB flash and PSRAM. The physical module must have at least 8 MB of flash; PSRAM is separate.
 
 ### Flashing the Board
 
 1. Connect the ESP32 board via USB.
 
-2. Flash the firmware:
+2. Flash the firmware and open the serial monitor:
    ```bash
-   pio run --target upload
+   idf.py -p PORT flash monitor
    ```
-   Or click **Upload** in the PlatformIO toolbar inside VSCode.
+   Replace `PORT` with the serial device (for example `/dev/ttyUSB0` on Linux or `COM3` on Windows). In VS Code, use the ESP-IDF extension's **Flash** and **Monitor** actions; the extension can also detect the serial port.
+
+### Native Unit Tests
+
+Run the host-based Unity tests without flashing a board:
+```bash
+cmake -S test -B build/host-tests -DCMAKE_BUILD_TYPE=Release
+cmake --build build/host-tests --parallel
+ctest --test-dir build/host-tests --output-on-failure
+```
 
 ### First Boot and Connection
 
@@ -94,7 +115,7 @@ The device starts in **Bluetooth mode** by default.
 
 View diagnostic output from the board:
 ```bash
-pio device monitor
+idf.py -p PORT monitor
 ```
 Default baud rate: **115200**.
 
@@ -466,7 +487,7 @@ If a Lua runtime error occurs inside a thread:
 
 Connect the device via USB and run:
 ```bash
-pio device monitor
+idf.py -p PORT monitor
 ```
 The log (115200 baud) shows boot messages, port detection results, BLE connection events, and any errors from running Lua programs. Copy the relevant lines when reporting a bug.
 

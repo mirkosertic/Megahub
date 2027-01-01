@@ -1,8 +1,6 @@
 // ---------------------------------------------------------------------------
 // Unit tests for Mode — T-B: reset idempotency, setFormat, processDataPacket
-// Uses Unity test framework (PlatformIO native environment)
-//
-// Run with: pio test -e native --filter test_mode
+// Uses the Unity host test target registered with CMake/CTest.
 //
 // This file reproduces Mode/Format/Dataset logic inline to avoid Arduino.h
 // dependency on host (same pattern as test_lumpparser).

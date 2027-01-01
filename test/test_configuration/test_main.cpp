@@ -1,8 +1,6 @@
 // ---------------------------------------------------------------------------
 // Unit tests for Configuration JSON parsing — T5
-// Uses Unity test framework (PlatformIO native environment)
-//
-// Run with: pio test -e native --filter test_configuration
+// Uses the Unity host test target registered with CMake/CTest.
 //
 // Tests the ArduinoJson parsing patterns used by Configuration::load()
 // in isolation — no FS, no WiFi, no Arduino String dependency.
