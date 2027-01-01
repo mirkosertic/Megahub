@@ -1,8 +1,6 @@
 // ---------------------------------------------------------------------------
 // Unit tests for Lua syntax validation — T6
-// Uses Unity test framework (PlatformIO native environment)
-//
-// Run with: pio test -e native --filter test_lua
+// Uses the Unity host test target registered with CMake/CTest.
 //
 // Tests the luaL_loadstring() pattern used by Megahub::checkLUACode().
 // The Lua 5.4 library at lib/lua/ is pure C and builds on host unchanged.

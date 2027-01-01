@@ -1,0 +1,5 @@
+dependencies:
+  idf: ">=6.1,<6.2"
+  espressif/arduino-esp32: "4.0.0"
+  bblanchon/arduinojson: "7.4.3"
+  hoeken/psychichttp: "3.1.2"

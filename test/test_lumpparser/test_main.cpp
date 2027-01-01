@@ -1,8 +1,6 @@
 // ---------------------------------------------------------------------------
 // Unit tests for LumpParser — LP-01 through LP-19
-// Uses Unity test framework (PlatformIO native environment)
-//
-// Run with: pio test -e native --filter test_lumpparser
+// Uses the Unity host test target registered with CMake/CTest.
 // ---------------------------------------------------------------------------
 
 #include <cstdint>

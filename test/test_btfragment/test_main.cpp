@@ -1,8 +1,6 @@
 // ---------------------------------------------------------------------------
 // Unit tests for BT fragment reassembly — T3
-// Uses Unity test framework (PlatformIO native environment)
-//
-// Run with: pio test -e native --filter test_btfragment
+// Uses the Unity host test target registered with CMake/CTest.
 //
 // This file reproduces the core fragment reassembly logic from
 // BTRemote::handleFragment() inline, without FreeRTOS/BLE dependencies.

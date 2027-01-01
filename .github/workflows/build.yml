@@ -1,14 +1,18 @@
-name: PlatformIO CI
+name: Firmware CI
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [ main ]
   push:
     branches: [ main ]
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
       - name: Install frontend dependencies
@@ -43,36 +47,32 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/cache@v6
+      - uses: actions/checkout@v4
         with:
-          path: |
-            ~/.cache/pip
-            ~/.platformio/.cache
-          key: ${{ runner.os }}-pio
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.11'
-      - uses: actions/setup-node@v7
+          submodules: recursive
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Install host test tools
+        run: sudo apt-get update && sudo apt-get install -y cmake g++
       - name: Install frontend dependencies
         working-directory: frontend
         run: npm ci
       - name: Run frontend tests
         working-directory: frontend
         run: npm test
-      - name: Install PlatformIO Core
-        run: pip install --upgrade platformio
-      - name: Prepare configuration
-        run: cp ./config/secrets.ini.template ./config/secrets.ini
       - name: Run native unit tests
-        run: pio test -e native
-      - name: Build PlatformIO Project
-        run: pio run
-      - uses: JamesIves/github-pages-deploy-action@3.7.1
+        run: cmake -S test -B build/host-tests -DCMAKE_BUILD_TYPE=Release && cmake --build build/host-tests --parallel && ctest --test-dir build/host-tests --output-on-failure
+      - name: Build frontend assets
+        working-directory: frontend
+        run: npm run build:all
+      - name: Build firmware (ESP-IDF 6.1.1 / Arduino 4.0.0)
+        run: docker run --rm -v "$PWD:/project" -w /project espressif/idf:v6.1.1 bash -lc 'git config --global --add safe.directory /project && MEGAHUB_SKIP_FRONTEND_BUILD=1 idf.py set-target esp32 && MEGAHUB_SKIP_FRONTEND_BUILD=1 idf.py build'
+      - name: Deploy IDE to GitHub Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: JamesIves/github-pages-deploy-action@v4
         with:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          BRANCH: gh-pages
-          FOLDER: ./data/bt
-          CLEAN: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: gh-pages
+          folder: ./data/bt
+          clean: true
